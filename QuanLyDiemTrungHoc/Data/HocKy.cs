@@ -12,6 +12,10 @@ namespace QuanLyDiemTrungHoc.Data
         public int ID { get; set; }
         public string TenHocKy { get; set; }
 
+        public int NamHocID { get; set; }
+
+        public NamHoc NamHoc { get; set; }
+
         public virtual ObservableCollectionListSource<Diem> Diem { get; } = new();
     }
 }

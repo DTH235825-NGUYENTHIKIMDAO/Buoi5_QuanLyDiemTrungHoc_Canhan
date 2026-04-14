@@ -16,6 +16,9 @@ namespace QuanLyDiemTrungHoc.Data
         public DbSet<HocKy> HocKy { get; set; }
         public DbSet<Diem> Diem { get; set; }
 
+        public DbSet<Khoi> Khoi { get; set; }
+        public DbSet<NamHoc> NamHoc { get; set; }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(

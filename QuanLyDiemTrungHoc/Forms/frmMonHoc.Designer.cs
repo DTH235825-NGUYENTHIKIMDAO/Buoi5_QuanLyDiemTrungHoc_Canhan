@@ -40,7 +40,7 @@
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
-            TenMonHoc = new DataGridViewTextBoxColumn();
+            TenMon = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
@@ -162,16 +162,14 @@
             // 
             // dataGridView
             // 
-            dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenMonHoc });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenMon });
             dataGridView.Location = new Point(6, 26);
-            dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersWidth = 51;
-            dataGridView.Size = new Size(955, 234);
+            dataGridView.Size = new Size(957, 234);
             dataGridView.TabIndex = 0;
             // 
             // ID
@@ -181,12 +179,12 @@
             ID.MinimumWidth = 6;
             ID.Name = "ID";
             // 
-            // TenMonHoc
+            // TenMon
             // 
-            TenMonHoc.DataPropertyName = "TenMonHoc";
-            TenMonHoc.HeaderText = "Tên môn học";
-            TenMonHoc.MinimumWidth = 6;
-            TenMonHoc.Name = "TenMonHoc";
+            TenMon.DataPropertyName = "TenMon";
+            TenMon.HeaderText = "Tên môn";
+            TenMon.MinimumWidth = 6;
+            TenMon.Name = "TenMon";
             // 
             // frmMonHoc
             // 
@@ -219,6 +217,6 @@
         private GroupBox groupBox2;
         private DataGridView dataGridView;
         private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn TenMonHoc;
+        private DataGridViewTextBoxColumn TenMon;
     }
 }

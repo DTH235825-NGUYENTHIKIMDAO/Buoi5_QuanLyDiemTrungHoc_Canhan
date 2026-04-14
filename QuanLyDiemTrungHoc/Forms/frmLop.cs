@@ -1,4 +1,6 @@
-﻿using QuanLyDiemTrungHoc.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.VisualBasic;
+using QuanLyDiemTrungHoc.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -20,7 +22,36 @@ namespace QuanLyDiemTrungHoc.Forms
         {
             InitializeComponent();
         }
+        private void LoadData()
+        {
+            // 1. QUAN TRỌNG: Xóa sạch cột cũ và tắt tự tạo cột để tránh hiện số 1 2 3
+            dataGridView.Columns.Clear();
+            dataGridView.AutoGenerateColumns = false;
 
+            // 2. Lấy dữ liệu kèm theo Tên Khối và Tên Năm Học
+            var data = context.Lop
+                .Select(l => new
+                {
+                    ID = l.ID,
+                    TenLop = l.TenLop,
+                    HienThiKhoi = l.Khoi.TenKhoi,      // Lấy chữ "Khối 10"
+                    HienThiNamHoc = l.NamHoc.TenNamHoc, // Lấy chữ "2025-2026"
+                    KhoiID = l.KhoiID,                 // Giữ ID để xử lý RowEnter
+                    NamHocID = l.NamHocID              // Giữ ID để xử lý RowEnter
+                }).ToList();
+
+            // 3. Tự tạo các cột hiển thị bằng code (Thay thế cho việc chỉnh Design)
+            dataGridView.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "ID", HeaderText = "ID", Name = "ID", Width = 50 });
+             dataGridView.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "TenLop", HeaderText = "Tên lớp", Name = "TenLop", Width = 120 });
+             dataGridView.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "HienThiKhoi", HeaderText = "Khối", Name = "HienThiKhoi", Width = 100 });
+            dataGridView.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "HienThiNamHoc", HeaderText = "Năm học", Name = "HienThiNamHoc", Width = 120 });
+
+            // 4. Tạo 2 cột ẩn để lưu ID phục vụ cho việc click dòng hiện lên ComboBox
+             dataGridView.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "KhoiID", Name = "KhoiID", Visible = false });
+            dataGridView.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = "NamHocID", Name = "NamHocID", Visible = false });
+
+            dataGridView.DataSource = data;
+        }
         private void BatTatChucNang(bool giaTri)
         {
             btnLuu.Enabled = giaTri;
@@ -35,15 +66,24 @@ namespace QuanLyDiemTrungHoc.Forms
         {
             BatTatChucNang(false);
 
-            List<Lop> lops = context.Lop.ToList();
+            LoadData();
 
-            BindingSource bindingSource = new BindingSource();
-            bindingSource.DataSource = lops;
 
-            txtTenLop.DataBindings.Clear();
-            txtTenLop.DataBindings.Add("Text", bindingSource, "TenLop", false, DataSourceUpdateMode.Never);
+            // 2. Load dữ liệu vào ComboBox Khối (Sử dụng context.Khoi)
+            cboKhoi.DataSource = context.Khoi.ToList();
+            cboKhoi.DisplayMember = "TenKhoi";
+            cboKhoi.ValueMember = "KhoiID";
 
-            dataGridView.DataSource = bindingSource;
+            // 3. Load dữ liệu vào ComboBox Năm học (Sử dụng context.NamHoc)
+            cboNamHoc.DataSource = context.NamHoc.ToList();
+            cboNamHoc.DisplayMember = "TenNamHoc";
+            cboNamHoc.ValueMember = "NamHocID";
+
+
+
+            dataGridView.RowEnter -= dataGridView_RowEnter_1;
+            dataGridView.RowEnter += dataGridView_RowEnter_1;
+
 
         }
 
@@ -77,6 +117,9 @@ namespace QuanLyDiemTrungHoc.Forms
                 Lop lop = new Lop();
                 lop.TenLop = txtTenLop.Text;
                 context.Lop.Add(lop);
+                // Gán ID từ ComboBox (Nhớ kiểm tra tên thuộc tính trong Class Lop của bạn)
+                lop.KhoiID = (int)cboKhoi.SelectedValue;
+                lop.NamHocID = (int)cboNamHoc.SelectedValue;
             }
             else
             {
@@ -84,6 +127,9 @@ namespace QuanLyDiemTrungHoc.Forms
                 if (lop != null)
                 {
                     lop.TenLop = txtTenLop.Text;
+                    // Cập nhật giá trị mới
+                    lop.KhoiID = (int)cboKhoi.SelectedValue;
+                    lop.NamHocID = (int)cboNamHoc.SelectedValue;
                     context.Lop.Update(lop);
                 }
             }
@@ -97,6 +143,21 @@ namespace QuanLyDiemTrungHoc.Forms
             if (dataGridView.CurrentRow != null &&
             MessageBox.Show("Xác nhận xóa lớp?", "Xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
+                // Bước 2: nhập mật khẩu admin
+                string matKhau = Interaction.InputBox(
+                    "Nhập mật khẩu Admin để xác nhận:",
+                    "Xác thực",
+                    "");
+
+                //  đổi mật khẩu tại đây
+                if (matKhau != "admin123")
+                {
+                    MessageBox.Show("Sai mật khẩu! Không được phép xóa!",
+                        "Lỗi",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
                 id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
                 Lop lop = context.Lop.Find(id);
                 if (lop != null)
@@ -123,7 +184,36 @@ namespace QuanLyDiemTrungHoc.Forms
 
         private void btnThoat_Click(object sender, EventArgs e)
         {
-            Application.Exit(); 
+            Application.Exit();
+        }
+
+        private void dataGridView_RowEnter(object sender, DataGridViewCellEventArgs e)
+        {
+        }
+
+        private void dataGridView_RowEnter_1(object sender, DataGridViewCellEventArgs e)
+        {
+
+            // Kiểm tra chỉ số dòng hợp lệ
+            if (e.RowIndex < 0 || e.RowIndex >= dataGridView.Rows.Count) return;
+
+            var row = dataGridView.Rows[e.RowIndex];
+
+            // Dùng Try-Catch hoặc kiểm tra ContainsColumn để tránh văng lỗi Parameter 'columnName'
+            if (dataGridView.Columns.Contains("TenLop"))
+            {
+                txtTenLop.Text = row.Cells["TenLop"].Value?.ToString();
+            }
+
+            if (dataGridView.Columns.Contains("KhoiID") && row.Cells["KhoiID"].Value != null)
+            {
+                cboKhoi.SelectedValue = row.Cells["KhoiID"].Value;
+            }
+
+            if (dataGridView.Columns.Contains("NamHocID") && row.Cells["NamHocID"].Value != null)
+            {
+                cboNamHoc.SelectedValue = row.Cells["NamHocID"].Value;
+            }
         }
     }
 }

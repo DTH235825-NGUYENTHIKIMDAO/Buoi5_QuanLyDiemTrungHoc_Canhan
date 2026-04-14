@@ -70,11 +70,16 @@ namespace QuanLyDiemTrungHoc.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<int?>("NamHocID")
+                        .HasColumnType("int");
+
                     b.Property<string>("TenHocKy")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("NamHocID");
 
                     b.ToTable("HocKy");
                 });
@@ -104,6 +109,26 @@ namespace QuanLyDiemTrungHoc.Migrations
                     b.ToTable("HocSinh");
                 });
 
+            modelBuilder.Entity("QuanLyDiemTrungHoc.Data.Khoi", b =>
+                {
+                    b.Property<int>("KhoiID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("KhoiID"));
+
+                    b.Property<int>("GiaTri")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TenKhoi")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("KhoiID");
+
+                    b.ToTable("Khoi");
+                });
+
             modelBuilder.Entity("QuanLyDiemTrungHoc.Data.Lop", b =>
                 {
                     b.Property<int>("ID")
@@ -112,11 +137,21 @@ namespace QuanLyDiemTrungHoc.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<int>("KhoiID")
+                        .HasColumnType("int");
+
+                    b.Property<int>("NamHocID")
+                        .HasColumnType("int");
+
                     b.Property<string>("TenLop")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("KhoiID");
+
+                    b.HasIndex("NamHocID");
 
                     b.ToTable("Lop");
                 });
@@ -136,6 +171,27 @@ namespace QuanLyDiemTrungHoc.Migrations
                     b.HasKey("ID");
 
                     b.ToTable("MonHoc");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTrungHoc.Data.NamHoc", b =>
+                {
+                    b.Property<int>("NamHocID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("NamHocID"));
+
+                    b.Property<string>("TenNamHoc")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("NamHocID");
+
+                    b.ToTable("NamHoc");
                 });
 
             modelBuilder.Entity("QuanLyDiemTrungHoc.Data.Diem", b =>
@@ -165,6 +221,13 @@ namespace QuanLyDiemTrungHoc.Migrations
                     b.Navigation("MonHoc");
                 });
 
+            modelBuilder.Entity("QuanLyDiemTrungHoc.Data.HocKy", b =>
+                {
+                    b.HasOne("QuanLyDiemTrungHoc.Data.NamHoc", null)
+                        .WithMany("HocKys")
+                        .HasForeignKey("NamHocID");
+                });
+
             modelBuilder.Entity("QuanLyDiemTrungHoc.Data.HocSinh", b =>
                 {
                     b.HasOne("QuanLyDiemTrungHoc.Data.Lop", "Lop")
@@ -174,6 +237,25 @@ namespace QuanLyDiemTrungHoc.Migrations
                         .IsRequired();
 
                     b.Navigation("Lop");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTrungHoc.Data.Lop", b =>
+                {
+                    b.HasOne("QuanLyDiemTrungHoc.Data.Khoi", "Khoi")
+                        .WithMany("Lops")
+                        .HasForeignKey("KhoiID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("QuanLyDiemTrungHoc.Data.NamHoc", "NamHoc")
+                        .WithMany("Lops")
+                        .HasForeignKey("NamHocID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Khoi");
+
+                    b.Navigation("NamHoc");
                 });
 
             modelBuilder.Entity("QuanLyDiemTrungHoc.Data.HocKy", b =>
@@ -186,6 +268,11 @@ namespace QuanLyDiemTrungHoc.Migrations
                     b.Navigation("Diem");
                 });
 
+            modelBuilder.Entity("QuanLyDiemTrungHoc.Data.Khoi", b =>
+                {
+                    b.Navigation("Lops");
+                });
+
             modelBuilder.Entity("QuanLyDiemTrungHoc.Data.Lop", b =>
                 {
                     b.Navigation("HocSinh");
@@ -194,6 +281,13 @@ namespace QuanLyDiemTrungHoc.Migrations
             modelBuilder.Entity("QuanLyDiemTrungHoc.Data.MonHoc", b =>
                 {
                     b.Navigation("Diem");
+                });
+
+            modelBuilder.Entity("QuanLyDiemTrungHoc.Data.NamHoc", b =>
+                {
+                    b.Navigation("HocKys");
+
+                    b.Navigation("Lops");
                 });
 #pragma warning restore 612, 618
         }

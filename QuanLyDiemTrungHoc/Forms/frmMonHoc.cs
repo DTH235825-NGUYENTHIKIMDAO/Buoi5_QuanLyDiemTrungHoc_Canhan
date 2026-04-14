@@ -1,4 +1,5 @@
-﻿using QuanLyDiemTrungHoc.Data;
+﻿using Microsoft.VisualBasic;
+using QuanLyDiemTrungHoc.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -35,13 +36,14 @@ namespace QuanLyDiemTrungHoc.Forms
             BatTatChucNang(false);
             dataGridView.AutoGenerateColumns = false;
             List<MonHoc> list = context.MonHoc.ToList();
-
+        
             BindingSource bindingSource = new BindingSource();
             bindingSource.DataSource = list;
 
             txtTenMon.DataBindings.Clear();
             txtTenMon.DataBindings.Add("Text", bindingSource, "TenMon", false, DataSourceUpdateMode.Never);
 
+           
             dataGridView.DataSource = bindingSource;
         }
 
@@ -90,7 +92,23 @@ namespace QuanLyDiemTrungHoc.Forms
         private void btnXoa_Click(object sender, EventArgs e)
         {
             if (MessageBox.Show("Xóa môn học?", "Xóa", MessageBoxButtons.YesNo) == DialogResult.Yes)
+               
             {
+                // Bước 2: nhập mật khẩu admin
+                string matKhau = Interaction.InputBox(
+                    "Nhập mật khẩu Admin để xác nhận:",
+                    "Xác thực",
+                    "");
+
+                //  đổi mật khẩu tại đây
+                if (matKhau != "admin123")
+                {
+                    MessageBox.Show("Sai mật khẩu! Không được phép xóa!",
+                        "Lỗi",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
                 id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value);
                 MonHoc mon = context.MonHoc.Find(id);
 

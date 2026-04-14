@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            cboNamHoc = new ComboBox();
+            cboKhoi = new ComboBox();
+            label3 = new Label();
+            label2 = new Label();
             btnThoat = new Button();
             btnHuyBo = new Button();
             btnLuu = new Button();
@@ -41,6 +45,8 @@
             dataGridView = new DataGridView();
             ID = new DataGridViewTextBoxColumn();
             TenLop = new DataGridViewTextBoxColumn();
+            KhoiID = new DataGridViewTextBoxColumn();
+            NamHocID = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
@@ -48,6 +54,10 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(cboNamHoc);
+            groupBox1.Controls.Add(cboKhoi);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(label2);
             groupBox1.Controls.Add(btnThoat);
             groupBox1.Controls.Add(btnHuyBo);
             groupBox1.Controls.Add(btnLuu);
@@ -63,6 +73,40 @@
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Thông tin lớp";
+            // 
+            // cboNamHoc
+            // 
+            cboNamHoc.FormattingEnabled = true;
+            cboNamHoc.Location = new Point(759, 36);
+            cboNamHoc.Name = "cboNamHoc";
+            cboNamHoc.Size = new Size(151, 27);
+            cboNamHoc.TabIndex = 11;
+            // 
+            // cboKhoi
+            // 
+            cboKhoi.FormattingEnabled = true;
+            cboKhoi.Location = new Point(463, 36);
+            cboKhoi.Name = "cboKhoi";
+            cboKhoi.Size = new Size(151, 27);
+            cboKhoi.TabIndex = 10;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(667, 39);
+            label3.Name = "label3";
+            label3.Size = new Size(75, 19);
+            label3.TabIndex = 9;
+            label3.Text = "Năm học:";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(395, 39);
+            label2.Name = "label2";
+            label2.Size = new Size(52, 19);
+            label2.TabIndex = 8;
+            label2.Text = "Khối: ";
             // 
             // btnThoat
             // 
@@ -134,9 +178,9 @@
             // 
             // txtTenLop
             // 
-            txtTenLop.Location = new Point(172, 36);
+            txtTenLop.Location = new Point(159, 36);
             txtTenLop.Name = "txtTenLop";
-            txtTenLop.Size = new Size(767, 27);
+            txtTenLop.Size = new Size(185, 27);
             txtTenLop.TabIndex = 1;
             // 
             // label1
@@ -161,17 +205,17 @@
             // 
             // dataGridView
             // 
-            dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenLop });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenLop, KhoiID, NamHocID });
             dataGridView.Location = new Point(6, 26);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersWidth = 51;
-            dataGridView.Size = new Size(955, 234);
+            dataGridView.Size = new Size(956, 234);
             dataGridView.TabIndex = 0;
+            dataGridView.RowEnter += dataGridView_RowEnter_1;
             // 
             // ID
             // 
@@ -186,6 +230,20 @@
             TenLop.HeaderText = "Tên lớp";
             TenLop.MinimumWidth = 6;
             TenLop.Name = "TenLop";
+            // 
+            // KhoiID
+            // 
+            KhoiID.DataPropertyName = "HienThiKhoi";
+            KhoiID.HeaderText = "Khối";
+            KhoiID.MinimumWidth = 6;
+            KhoiID.Name = "KhoiID";
+            // 
+            // NamHocID
+            // 
+            NamHocID.DataPropertyName = "HienThiNamHoc";
+            NamHocID.HeaderText = "Năm học";
+            NamHocID.MinimumWidth = 6;
+            NamHocID.Name = "NamHocID";
             // 
             // frmLop
             // 
@@ -217,8 +275,14 @@
         private TextBox txtTenLop;
         private Label label1;
         private GroupBox groupBox2;
+        private ComboBox cboNamHoc;
+        private ComboBox cboKhoi;
+        private Label label3;
+        private Label label2;
         private DataGridView dataGridView;
         private DataGridViewTextBoxColumn ID;
         private DataGridViewTextBoxColumn TenLop;
+        private DataGridViewTextBoxColumn KhoiID;
+        private DataGridViewTextBoxColumn NamHocID;
     }
 }

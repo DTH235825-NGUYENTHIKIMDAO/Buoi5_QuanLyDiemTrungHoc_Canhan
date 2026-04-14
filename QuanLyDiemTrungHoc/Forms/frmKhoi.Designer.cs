@@ -1,6 +1,6 @@
 ﻿namespace QuanLyDiemTrungHoc.Forms
 {
-    partial class frmHocKy
+    partial class frmKhoi
     {
         /// <summary>
         /// Required designer variable.
@@ -29,18 +29,21 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            label2 = new Label();
+            txtGiaTri = new TextBox();
             btnThoat = new Button();
             btnHuyBo = new Button();
             btnLuu = new Button();
             btnXoa = new Button();
             btnSua = new Button();
             btnThem = new Button();
-            txtTenHocKy = new TextBox();
+            txtTenKhoi = new TextBox();
             label1 = new Label();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
-            ID = new DataGridViewTextBoxColumn();
-            TenHocKy = new DataGridViewTextBoxColumn();
+            KhoiID = new DataGridViewTextBoxColumn();
+            TenKhoi = new DataGridViewTextBoxColumn();
+            GiaTri = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
@@ -48,21 +51,39 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(label2);
+            groupBox1.Controls.Add(txtGiaTri);
             groupBox1.Controls.Add(btnThoat);
             groupBox1.Controls.Add(btnHuyBo);
             groupBox1.Controls.Add(btnLuu);
             groupBox1.Controls.Add(btnXoa);
             groupBox1.Controls.Add(btnSua);
             groupBox1.Controls.Add(btnThem);
-            groupBox1.Controls.Add(txtTenHocKy);
+            groupBox1.Controls.Add(txtTenKhoi);
             groupBox1.Controls.Add(label1);
             groupBox1.Font = new Font("Times New Roman", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             groupBox1.Location = new Point(6, 9);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(968, 168);
-            groupBox1.TabIndex = 2;
+            groupBox1.TabIndex = 6;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Thông tin học kỳ";
+            groupBox1.Text = "Thông tin khối";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(550, 39);
+            label2.Name = "label2";
+            label2.Size = new Size(58, 19);
+            label2.TabIndex = 9;
+            label2.Text = "Giá trị:";
+            // 
+            // txtGiaTri
+            // 
+            txtGiaTri.Location = new Point(645, 36);
+            txtGiaTri.Name = "txtGiaTri";
+            txtGiaTri.Size = new Size(260, 27);
+            txtGiaTri.TabIndex = 8;
             // 
             // btnThoat
             // 
@@ -132,12 +153,12 @@
             btnThem.UseVisualStyleBackColor = false;
             btnThem.Click += btnThem_Click;
             // 
-            // txtTenHocKy
+            // txtTenKhoi
             // 
-            txtTenHocKy.Location = new Point(172, 36);
-            txtTenHocKy.Name = "txtTenHocKy";
-            txtTenHocKy.Size = new Size(767, 27);
-            txtTenHocKy.TabIndex = 1;
+            txtTenKhoi.Location = new Point(201, 36);
+            txtTenKhoi.Name = "txtTenKhoi";
+            txtTenKhoi.Size = new Size(260, 27);
+            txtTenKhoi.TabIndex = 1;
             // 
             // label1
             // 
@@ -145,9 +166,9 @@
             label1.Font = new Font("Times New Roman", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.Location = new Point(32, 39);
             label1.Name = "label1";
-            label1.Size = new Size(144, 19);
+            label1.Size = new Size(129, 19);
             label1.TabIndex = 0;
-            label1.Text = "Nhập tên học kỳ(*):";
+            label1.Text = "Nhập tên khối(*):";
             // 
             // groupBox2
             // 
@@ -155,9 +176,9 @@
             groupBox2.Location = new Point(6, 201);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(968, 266);
-            groupBox2.TabIndex = 3;
+            groupBox2.TabIndex = 7;
             groupBox2.TabStop = false;
-            groupBox2.Text = "Danh sách học kỳ";
+            groupBox2.Text = "Danh sách khối";
             // 
             // dataGridView
             // 
@@ -165,38 +186,45 @@
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenHocKy });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { KhoiID, TenKhoi, GiaTri });
             dataGridView.Location = new Point(6, 26);
             dataGridView.MultiSelect = false;
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersWidth = 51;
-            dataGridView.Size = new Size(955, 234);
+            dataGridView.Size = new Size(957, 234);
             dataGridView.TabIndex = 0;
             // 
-            // ID
+            // KhoiID
             // 
-            ID.DataPropertyName = "ID";
-            ID.HeaderText = "ID";
-            ID.MinimumWidth = 6;
-            ID.Name = "ID";
+            KhoiID.DataPropertyName = "KhoiID";
+            KhoiID.HeaderText = "ID";
+            KhoiID.MinimumWidth = 6;
+            KhoiID.Name = "KhoiID";
             // 
-            // TenHocKy
+            // TenKhoi
             // 
-            TenHocKy.DataPropertyName = "TenHocKy";
-            TenHocKy.HeaderText = "Tên học kỳ";
-            TenHocKy.MinimumWidth = 6;
-            TenHocKy.Name = "TenHocKy";
+            TenKhoi.DataPropertyName = "TenKhoi";
+            TenKhoi.HeaderText = "Tên khối";
+            TenKhoi.MinimumWidth = 6;
+            TenKhoi.Name = "TenKhoi";
             // 
-            // frmHocKy
+            // GiaTri
+            // 
+            GiaTri.DataPropertyName = "GiaTri";
+            GiaTri.HeaderText = "Giá trị";
+            GiaTri.MinimumWidth = 6;
+            GiaTri.Name = "GiaTri";
+            // 
+            // frmKhoi
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(981, 477);
             Controls.Add(groupBox1);
             Controls.Add(groupBox2);
-            Name = "frmHocKy";
-            Text = "Học kỳ";
-            Load += frmHocKy_Load;
+            Name = "frmKhoi";
+            Text = "Khối";
+            Load += frmKhoi_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             groupBox2.ResumeLayout(false);
@@ -207,17 +235,20 @@
         #endregion
 
         private GroupBox groupBox1;
+        private Label label2;
+        private TextBox txtGiaTri;
         private Button btnThoat;
         private Button btnHuyBo;
         private Button btnLuu;
         private Button btnXoa;
         private Button btnSua;
         private Button btnThem;
-        private TextBox txtTenHocKy;
+        private TextBox txtTenKhoi;
         private Label label1;
         private GroupBox groupBox2;
         private DataGridView dataGridView;
-        private DataGridViewTextBoxColumn ID;
-        private DataGridViewTextBoxColumn TenHocKy;
+        private DataGridViewTextBoxColumn KhoiID;
+        private DataGridViewTextBoxColumn TenKhoi;
+        private DataGridViewTextBoxColumn GiaTri;
     }
 }
