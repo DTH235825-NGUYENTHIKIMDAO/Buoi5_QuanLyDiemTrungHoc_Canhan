@@ -10,13 +10,23 @@ namespace QuanLyDiemTrungHoc.Data
 {
    public class HocSinh
     {
-        public int ID { get; set; }
-        public string TenHocSinh { get; set; }
+        public int HocSinhID { get; set; }
+
+        public string? HoTen { get; set; }
+
         public DateTime NgaySinh { get; set; }
+
+        public string? GioiTinh { get; set; }
+
+        public string? DiaChi { get; set; }
 
         public int LopID { get; set; }
 
+        public string? TrangThaiHoc { get; set; }
+
+        // Navigation
         public virtual Lop Lop { get; set; }
+
         public virtual ObservableCollectionListSource<Diem> Diem { get; } = new();
     }
 }

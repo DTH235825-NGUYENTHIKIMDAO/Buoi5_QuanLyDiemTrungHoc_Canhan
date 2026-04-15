@@ -9,9 +9,10 @@ namespace QuanLyDiemTrungHoc.Data
 {
     public class MonHoc
     {
-        public int ID { get; set; }
+        public int MonHocID { get; set; }
         public string TenMon { get; set; }
 
         public virtual ObservableCollectionListSource<Diem> Diem { get; } = new();
+        public virtual ICollection<GiaoVien> GiaoViens { get; set; }
     }
 }

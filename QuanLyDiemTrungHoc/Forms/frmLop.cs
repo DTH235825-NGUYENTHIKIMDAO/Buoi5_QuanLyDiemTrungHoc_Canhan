@@ -32,7 +32,7 @@ namespace QuanLyDiemTrungHoc.Forms
             var data = context.Lop
                 .Select(l => new
                 {
-                    ID = l.ID,
+                    ID = l.LopID,
                     TenLop = l.TenLop,
                     HienThiKhoi = l.Khoi.TenKhoi,      // Lấy chữ "Khối 10"
                     HienThiNamHoc = l.NamHoc.TenNamHoc, // Lấy chữ "2025-2026"

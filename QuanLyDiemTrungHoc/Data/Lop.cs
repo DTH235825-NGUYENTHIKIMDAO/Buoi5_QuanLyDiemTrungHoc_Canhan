@@ -10,20 +10,17 @@ namespace QuanLyDiemTrungHoc.Data
 {
     public class Lop
     {
-        public int ID { get; set; }
-        public string TenLop { get; set; }
+        public int LopID { get; set; }
+
+        public string? TenLop { get; set; }
 
         // --- Khối ---
         public int KhoiID { get; set; }
-        
         public virtual Khoi Khoi { get; set; }
 
-        
         // --- Năm học ---
         public int NamHocID { get; set; }
-       
         public virtual NamHoc NamHoc { get; set; }
-
 
         public virtual ObservableCollectionListSource<HocSinh> HocSinh { get; } = new();
     }

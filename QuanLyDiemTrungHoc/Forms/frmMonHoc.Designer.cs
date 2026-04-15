@@ -39,7 +39,7 @@
             label1 = new Label();
             groupBox2 = new GroupBox();
             dataGridView = new DataGridView();
-            ID = new DataGridViewTextBoxColumn();
+            MonHocID = new DataGridViewTextBoxColumn();
             TenMon = new DataGridViewTextBoxColumn();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
@@ -162,22 +162,23 @@
             // 
             // dataGridView
             // 
+            dataGridView.AllowUserToAddRows = false;
             dataGridView.AllowUserToDeleteRows = false;
             dataGridView.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView.Columns.AddRange(new DataGridViewColumn[] { ID, TenMon });
+            dataGridView.Columns.AddRange(new DataGridViewColumn[] { MonHocID, TenMon });
             dataGridView.Location = new Point(6, 26);
             dataGridView.Name = "dataGridView";
             dataGridView.RowHeadersWidth = 51;
             dataGridView.Size = new Size(957, 234);
             dataGridView.TabIndex = 0;
             // 
-            // ID
+            // MonHocID
             // 
-            ID.DataPropertyName = "ID";
-            ID.HeaderText = "ID";
-            ID.MinimumWidth = 6;
-            ID.Name = "ID";
+            MonHocID.DataPropertyName = "MonHocID";
+            MonHocID.HeaderText = "ID";
+            MonHocID.MinimumWidth = 6;
+            MonHocID.Name = "MonHocID";
             // 
             // TenMon
             // 
@@ -216,7 +217,7 @@
         private Label label1;
         private GroupBox groupBox2;
         private DataGridView dataGridView;
-        private DataGridViewTextBoxColumn ID;
+        private DataGridViewTextBoxColumn MonHocID;
         private DataGridViewTextBoxColumn TenMon;
     }
 }

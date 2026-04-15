@@ -24,13 +24,20 @@ namespace QuanLyDiemTrungHoc.Forms
 
         private void BatTatChucNang(bool giaTri)
         {
+            // bật/tắt nút Lưu - Hủy
             btnLuu.Enabled = giaTri;
             btnHuyBo.Enabled = giaTri;
 
-            txtTenHocSinh.Enabled = giaTri;
+            // bật/tắt ô nhập
+            txtHoTen.Enabled = giaTri;
             dtpNgaySinh.Enabled = giaTri;
+            txtDiaChi.Enabled = giaTri;
+            txtTrangThaiHoc.Enabled = giaTri;
             cboLop.Enabled = giaTri;
+            radNam.Enabled = giaTri;
+            radNu.Enabled = giaTri;
 
+            // bật/tắt nút chức năng
             btnThem.Enabled = !giaTri;
             btnSua.Enabled = !giaTri;
             btnXoa.Enabled = !giaTri;
@@ -38,33 +45,45 @@ namespace QuanLyDiemTrungHoc.Forms
         private void frmHocSinh_Load(object sender, EventArgs e)
         {
             BatTatChucNang(false);
+            dataGridView.AutoGenerateColumns = false;
 
-            // Load lớp vào ComboBox
+            // Load lớp
             cboLop.DataSource = context.Lop.ToList();
             cboLop.DisplayMember = "TenLop";
-            cboLop.ValueMember = "ID";
+            cboLop.ValueMember = "LopID";
 
             // Load học sinh
-            var hs = context.HocSinh
-                            .Select(p => new
-                            {
-                                p.ID,
-                                p.TenHocSinh,
-                                p.NgaySinh,
-                                TenLop = p.Lop.TenLop
-                            })
-                            .ToList();
+            var list = context.HocSinh
+                .Select(hs => new
+                {
+                    hs.HocSinhID,
+                    hs.HoTen,
+                    hs.NgaySinh,
+                    hs.GioiTinh,
+                    hs.DiaChi,
+                    hs.TrangThaiHoc,
+                    hs.LopID,
+                    TenLop = hs.Lop.TenLop
+                }).ToList();
 
-            BindingSource bindingSource = new BindingSource();
-            bindingSource.DataSource = hs;
+            BindingSource bs = new BindingSource();
+            bs.DataSource = list;
 
-            txtTenHocSinh.DataBindings.Clear();
-            txtTenHocSinh.DataBindings.Add("Text", bindingSource, "TenHocSinh", false, DataSourceUpdateMode.Never);
+            // Binding
+            txtHoTen.DataBindings.Clear();
+            txtHoTen.DataBindings.Add("Text", bs, "HoTen");
 
             dtpNgaySinh.DataBindings.Clear();
-            dtpNgaySinh.DataBindings.Add("Value", bindingSource, "NgaySinh", false, DataSourceUpdateMode.Never);
+            dtpNgaySinh.DataBindings.Add("Value", bs, "NgaySinh");
 
-            dataGridView.DataSource = bindingSource;
+            txtDiaChi.DataBindings.Clear();
+            txtDiaChi.DataBindings.Add("Text", bs, "DiaChi");
+
+            txtTrangThaiHoc.DataBindings.Clear();
+            txtTrangThaiHoc.DataBindings.Add("Text", bs, "TrangThaiHoc");
+
+
+            dataGridView.DataSource = bs;
         }
 
         private void btnThem_Click(object sender, EventArgs e)
@@ -72,63 +91,113 @@ namespace QuanLyDiemTrungHoc.Forms
             xuLyThem = true;
             BatTatChucNang(true);
 
-            txtTenHocSinh.Clear();
+            txtHoTen.Clear();
+            txtDiaChi.Clear();
+            txtTrangThaiHoc.Clear();
+
             dtpNgaySinh.Value = DateTime.Today;
             cboLop.SelectedIndex = 0;
+
+            radNam.Checked = true;
         }
 
         private void btnSua_Click(object sender, EventArgs e)
         {
-            xuLyThem = false;
-            BatTatChucNang(true);
+            if (dataGridView.CurrentRow != null)
+            {
+                xuLyThem = false;
+                BatTatChucNang(true);
 
-            id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["HocSinhID"].Value);
+            }
 
         }
 
         private void btnLuu_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtTenHocSinh.Text))
+            if (string.IsNullOrWhiteSpace(txtHoTen.Text) ||
+                string.IsNullOrWhiteSpace(txtDiaChi.Text) ||
+                string.IsNullOrWhiteSpace(txtTrangThaiHoc.Text))
             {
-                MessageBox.Show("Vui lòng nhập tên học sinh!", "Lỗi",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Không được để trống!");
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtHoTen.Text))
+            {
+                MessageBox.Show("Nhập tên học sinh!");
+                return;
+            }
+
+            if (dtpNgaySinh.Value.Year < 2006 || dtpNgaySinh.Value.Year > 2010)
+            {
+                MessageBox.Show("Năm sinh phải từ 2006 đến 2010!");
+                return;
+            }
+
+            string gioiTinh = radNam.Checked ? "Nam" : "Nữ";
+            bool tonTai = context.HocSinh
+            .Any(x => x.HoTen == txtHoTen.Text && x.NgaySinh == dtpNgaySinh.Value);
+
+            if (xuLyThem && tonTai)
+            {
+                MessageBox.Show("Học sinh đã tồn tại!");
+                return;
+            }
+            if (xuLyThem)
+            {
+                HocSinh hs = new HocSinh();
+                hs.HoTen = txtHoTen.Text;
+                hs.NgaySinh = dtpNgaySinh.Value;
+                hs.GioiTinh = gioiTinh;
+                hs.DiaChi = txtDiaChi.Text;
+                hs.TrangThaiHoc = txtTrangThaiHoc.Text;
+                hs.LopID = (int)cboLop.SelectedValue;
+
+                context.HocSinh.Add(hs);
             }
             else
             {
-                if (xuLyThem)
+                HocSinh hs = context.HocSinh.Find(id);
+                if (hs != null)
                 {
-                    HocSinh hs = new HocSinh();
-                    hs.TenHocSinh = txtTenHocSinh.Text;
+                    hs.HoTen = txtHoTen.Text;
                     hs.NgaySinh = dtpNgaySinh.Value;
-                    hs.LopID = Convert.ToInt32(cboLop.SelectedValue);
+                    hs.GioiTinh = gioiTinh;
+                    hs.DiaChi = txtDiaChi.Text;
+                    hs.TrangThaiHoc = txtTrangThaiHoc.Text;
+                    hs.LopID = (int)cboLop.SelectedValue;
 
-                    context.HocSinh.Add(hs);
-                    context.SaveChanges();
+                    context.HocSinh.Update(hs);
                 }
-                else
-                {
-                    HocSinh hs = context.HocSinh.Find(id);
-                    if (hs != null)
-                    {
-                        hs.TenHocSinh = txtTenHocSinh.Text;
-                        hs.NgaySinh = dtpNgaySinh.Value;
-                        hs.LopID = Convert.ToInt32(cboLop.SelectedValue);
-
-                        context.HocSinh.Update(hs);
-                        context.SaveChanges();
-                    }
-                }
-
-                frmHocSinh_Load(sender, e);
             }
+
+
+            context.SaveChanges();
+            frmHocSinh_Load(sender, e); // reload lại
         }
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Xác nhận xóa học sinh " + txtTenHocSinh.Text + "?",
-       "Xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (dataGridView.CurrentRow == null) return;
+
+            string ten = dataGridView.CurrentRow.Cells["HoTen"].Value.ToString();
+
+            // Bước 1: hỏi
+            if (MessageBox.Show("Bạn có chắc muốn xóa học sinh " + ten + "?",
+                "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                id = Convert.ToInt32(dataGridView.CurrentRow.Cells["ID"].Value.ToString());
+                // Bước 2: nhập mật khẩu
+                string pass = Microsoft.VisualBasic.Interaction.InputBox(
+                    "Nhập mật khẩu admin để xóa:", "Xác thực", "");
+
+                if (pass != "admin123")
+                {
+                    MessageBox.Show("Sai mật khẩu!");
+                    return;
+                }
+
+                // Xóa thật
+                int id = Convert.ToInt32(dataGridView.CurrentRow.Cells["HocSinhID"].Value);
 
                 HocSinh hs = context.HocSinh.Find(id);
                 if (hs != null)
@@ -148,7 +217,12 @@ namespace QuanLyDiemTrungHoc.Forms
 
         private void btnThoat_Click(object sender, EventArgs e)
         {
-            Application.Exit(); 
+            Application.Exit();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }
