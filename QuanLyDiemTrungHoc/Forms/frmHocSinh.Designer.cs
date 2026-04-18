@@ -60,6 +60,8 @@
             btnThem = new Button();
             txtHoTen = new TextBox();
             label1 = new Label();
+            label7 = new Label();
+            cboLocLop = new ComboBox();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
             groupBox1.SuspendLayout();
@@ -140,6 +142,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(cboLocLop);
+            groupBox1.Controls.Add(label7);
             groupBox1.Controls.Add(txtDiaChi);
             groupBox1.Controls.Add(txtTrangThaiHoc);
             groupBox1.Controls.Add(radNu);
@@ -172,14 +176,14 @@
             // 
             // txtDiaChi
             // 
-            txtDiaChi.Location = new Point(479, 130);
+            txtDiaChi.Location = new Point(479, 129);
             txtDiaChi.Name = "txtDiaChi";
             txtDiaChi.Size = new Size(162, 27);
             txtDiaChi.TabIndex = 21;
             // 
             // txtTrangThaiHoc
             // 
-            txtTrangThaiHoc.Location = new Point(181, 82);
+            txtTrangThaiHoc.Location = new Point(168, 75);
             txtTrangThaiHoc.Name = "txtTrangThaiHoc";
             txtTrangThaiHoc.Size = new Size(171, 27);
             txtTrangThaiHoc.TabIndex = 20;
@@ -187,7 +191,7 @@
             // radNu
             // 
             radNu.AutoSize = true;
-            radNu.Location = new Point(301, 129);
+            radNu.Location = new Point(288, 120);
             radNu.Name = "radNu";
             radNu.Size = new Size(51, 23);
             radNu.TabIndex = 19;
@@ -198,7 +202,7 @@
             // radNam
             // 
             radNam.AutoSize = true;
-            radNam.Location = new Point(181, 129);
+            radNam.Location = new Point(168, 117);
             radNam.Name = "radNam";
             radNam.Size = new Size(62, 23);
             radNam.TabIndex = 18;
@@ -209,7 +213,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(19, 86);
+            label6.Location = new Point(6, 82);
             label6.Name = "label6";
             label6.Size = new Size(109, 19);
             label6.TabIndex = 17;
@@ -218,7 +222,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(371, 133);
+            label5.Location = new Point(371, 137);
             label5.Name = "label5";
             label5.Size = new Size(63, 19);
             label5.TabIndex = 16;
@@ -227,7 +231,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(19, 133);
+            label4.Location = new Point(6, 122);
             label4.Name = "label4";
             label4.Size = new Size(75, 19);
             label4.TabIndex = 15;
@@ -360,7 +364,7 @@
             // 
             // txtHoTen
             // 
-            txtHoTen.Location = new Point(181, 33);
+            txtHoTen.Location = new Point(168, 35);
             txtHoTen.Name = "txtHoTen";
             txtHoTen.Size = new Size(171, 27);
             txtHoTen.TabIndex = 1;
@@ -369,11 +373,29 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Times New Roman", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(19, 39);
+            label1.Location = new Point(6, 39);
             label1.Name = "label1";
             label1.Size = new Size(156, 19);
             label1.TabIndex = 0;
             label1.Text = "Nhập tên học sinh(*):";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(6, 154);
+            label7.Name = "label7";
+            label7.Size = new Size(101, 19);
+            label7.TabIndex = 22;
+            label7.Text = "Lọc theo lớp:";
+            // 
+            // cboLocLop
+            // 
+            cboLocLop.FormattingEnabled = true;
+            cboLocLop.Location = new Point(168, 146);
+            cboLocLop.Name = "cboLocLop";
+            cboLocLop.Size = new Size(171, 27);
+            cboLocLop.TabIndex = 23;
+            cboLocLop.SelectedIndexChanged += cboLocLop_SelectedIndexChanged;
             // 
             // frmHocSinh
             // 
@@ -425,5 +447,7 @@
         private Button btnThem;
         private TextBox txtHoTen;
         private Label label1;
+        private ComboBox cboLocLop;
+        private Label label7;
     }
 }

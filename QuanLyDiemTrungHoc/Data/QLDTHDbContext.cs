@@ -46,6 +46,9 @@ namespace QuanLyDiemTrungHoc.Data
                 .WithMany()
                 .HasForeignKey(d => d.HocKyID)
                 .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<PhanCongGiangDay>()
+               .HasKey(x => x.PCGDID);
         }
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

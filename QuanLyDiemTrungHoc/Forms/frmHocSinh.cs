@@ -82,6 +82,20 @@ namespace QuanLyDiemTrungHoc.Forms
             txtTrangThaiHoc.DataBindings.Clear();
             txtTrangThaiHoc.DataBindings.Add("Text", bs, "TrangThaiHoc");
 
+            // 1. Lấy danh sách lớp từ database
+            var listLop = context.Lop.ToList();
+
+            // 2. Tạo một danh sách mới để làm bộ lọc (thêm lựa chọn "Tất cả")
+            var listLoc = listLop.Select(l => new { l.LopID, l.TenLop }).ToList();
+            listLoc.Insert(0, new { LopID = 0, TenLop = "-- Tất cả các lớp --" });
+
+            // 3. Đổ dữ liệu vào ComboBox Lọc
+            cboLocLop.DataSource = listLoc;
+            cboLocLop.DisplayMember = "TenLop";
+            cboLocLop.ValueMember = "LopID";
+
+            // 4. Mặc định chọn dòng đầu tiên (Tất cả)
+            cboLocLop.SelectedIndex = 0;
 
             dataGridView.DataSource = bs;
         }
@@ -217,12 +231,39 @@ namespace QuanLyDiemTrungHoc.Forms
 
         private void btnThoat_Click(object sender, EventArgs e)
         {
-            Application.Exit();
+            this.Close();
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
         {
 
+        }
+
+        private void cboLocLop_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Kiểm tra an toàn để không bị văng lỗi khi đang load form
+            if (cboLocLop.SelectedValue == null || !(cboLocLop.SelectedValue is int))
+                return;
+
+            int lopId = (int)cboLocLop.SelectedValue;
+            var query = context.HocSinh.AsQueryable();
+
+            if (lopId != 0) // Nếu chọn lớp cụ thể
+            {
+                query = query.Where(x => x.LopID == lopId);
+            }
+
+            // Thực thi và hiển thị
+            dataGridView.DataSource = query.Select(x => new
+            {
+                x.HocSinhID,
+                x.HoTen,
+                x.NgaySinh,
+                x.GioiTinh,
+                x.DiaChi,
+                x.TrangThaiHoc,
+                TenLop = x.Lop.TenLop
+            }).ToList();
         }
     }
 }

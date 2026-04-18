@@ -15,9 +15,9 @@ namespace QuanLyDiemTrungHoc.Data
         public int MonHocID { get; set; }
         public int HocKyID { get; set; }
 
-        public GiaoVien GiaoVien { get; set; }
-        public Lop Lop { get; set; }
-        public MonHoc MonHoc { get; set; }
-        public HocKy HocKy { get; set; }
+        public virtual GiaoVien GiaoVien { get; set; }
+        public virtual Lop Lop { get; set; }
+        public virtual MonHoc MonHoc { get; set; }
+        public virtual HocKy HocKy { get; set; }
     }
 }

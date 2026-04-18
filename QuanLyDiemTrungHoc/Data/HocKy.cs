@@ -9,7 +9,7 @@ namespace QuanLyDiemTrungHoc.Data
 {
     public class HocKy
     {
-        public int ID { get; set; }
+        public int HocKyID { get; set; }
         public string TenHocKy { get; set; }
 
         public int NamHocID { get; set; }
